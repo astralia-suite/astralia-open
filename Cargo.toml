@@ -1,0 +1,15 @@
+[package]
+name = "astralia-open"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+libc = "0.2"
+toml = { version = "0.8", default-features = false, features = ["parse"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
+codegen-units = 1
